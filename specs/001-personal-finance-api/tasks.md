@@ -34,14 +34,14 @@ executable user story.
 
 **Purpose**: Initialize Go project, source tree, tooling, and dependency skeleton.
 
-- [ ] T001 Create project directories `cmd/api/`, `internal/config/`, `internal/domain/`, `internal/http/`, `internal/logging/`, `internal/persistence/sqlite/`, `internal/persistence/sqlc/`, `internal/service/`, `migrations/`, `queries/`, `tests/contract/`, `tests/integration/`, `tests/unit/`, and `docs/api/`
-- [ ] T002 Initialize Go module `orcamento` in `go.mod`
-- [ ] T003 Add Chi router, SQLite driver, and SQLC-related Go dependencies in `go.mod`
-- [ ] T004 [P] Create initial API entry point stub in `cmd/api/main.go`
-- [ ] T005 [P] Create application configuration package in `internal/config/config.go`
-- [ ] T006 [P] Create structured logging package in `internal/logging/logger.go`
-- [ ] T007 Create `sqlc.yaml` configured for SQLite queries from `queries/` into `internal/persistence/sqlc/`
-- [ ] T008 [P] Copy API contract reference from `specs/001-personal-finance-api/contracts/openapi.yaml` to `docs/api/openapi.yaml`
+- [X] T001 Create project directories `cmd/api/`, `internal/config/`, `internal/domain/`, `internal/http/`, `internal/logging/`, `internal/persistence/sqlite/`, `internal/persistence/sqlc/`, `internal/service/`, `migrations/`, `queries/`, `tests/contract/`, `tests/integration/`, `tests/unit/`, and `docs/api/`
+- [X] T002 Initialize Go module `orcamento` in `go.mod`
+- [X] T003 Add Chi router, SQLite driver, and SQLC-related Go dependencies in `go.mod`
+- [X] T004 [P] Create initial API entry point stub in `cmd/api/main.go`
+- [X] T005 [P] Create application configuration package in `internal/config/config.go`
+- [X] T006 [P] Create structured logging package in `internal/logging/logger.go`
+- [X] T007 Create `sqlc.yaml` configured for SQLite queries from `queries/` into `internal/persistence/sqlc/`
+- [X] T008 [P] Copy API contract reference from `specs/001-personal-finance-api/contracts/openapi.yaml` to `docs/api/openapi.yaml`
 
 ---
 
