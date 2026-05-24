@@ -4,3 +4,5 @@ A idéia para esse MVP sera um backend para Finanças Pessoais.
 Devera ter lanvçamentos com cartão de crédito, compras em PIX, pagamento de boletos.
 Devera ter filtros por período.
 Sem necessidade de usuário admin.
+
+A stack definida será puramente Golang utilizando o router Chi, para queries o SQLC e banco de dados Sqlite
