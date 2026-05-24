@@ -1,0 +1,3 @@
+Esse projeto MVP será um backend API Rest seguindo boas práticas de desenvolvimento
+
+A idéia para esse MVP é um aplicativo web para Finanças Pessoais, onde consigo controlar meus gastos de minha família.
