@@ -1,6 +1,6 @@
 ---
 
-description: "Task list template for feature implementation"
+description: "Task list template for backend REST API feature implementation"
 ---
 
 # Tasks: [FEATURE NAME]
@@ -9,7 +9,10 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Tests are REQUIRED for executable backend behavior. Include unit tests
+for business rules, contract tests for API endpoints, and integration tests for
+relevant persistence or request flows. Omit tests only for documentation-only
+changes and state that explicitly.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -21,10 +24,12 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Backend API**: `src/` and `tests/` at repository root
+- **API layer**: `src/api/`
+- **Domain logic**: `src/domain/` and `src/services/`
+- **Persistence**: `src/persistence/`
+- **Configuration/observability**: `src/config/`, `src/observability/`
+- **Tests**: `tests/contract/`, `tests/integration/`, `tests/unit/`
 
 <!--
   ============================================================================
@@ -34,7 +39,8 @@ description: "Task list template for feature implementation"
   - User stories from spec.md (with their priorities P1, P2, P3...)
   - Feature requirements from plan.md
   - Entities from data-model.md
-  - Endpoints from contracts/
+  - REST endpoints from contracts/
+  - Constitution requirements for tests, validation, logging, and MVP scope
 
   Tasks MUST be organized by user story so each story can be:
   - Implemented independently
@@ -47,11 +53,13 @@ description: "Task list template for feature implementation"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Project initialization and basic backend structure
 
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
+- [ ] T002 Initialize [language] project with [REST framework] dependencies
 - [ ] T003 [P] Configure linting and formatting tools
+- [ ] T004 [P] Configure test runner and coverage/reporting command
+- [ ] T005 [P] Configure environment-based application settings
 
 ---
 
@@ -59,42 +67,43 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
+**CRITICAL**: No user story work can begin until this phase is complete
 
-Examples of foundational tasks (adjust based on your project):
-
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T006 Setup database schema and migrations framework
+- [ ] T007 [P] Implement authentication/authorization framework if required by spec
+- [ ] T008 [P] Setup API routing, validation, and middleware structure
+- [ ] T009 Create base financial-entry/payment-method models that all stories depend on
+- [ ] T010 Configure error handling with stable API error response format
+- [ ] T011 Configure structured logging for requests, validation failures, and mutations
+- [ ] T012 Define monetary precision and date/time handling utilities
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
 ---
 
-## Phase 3: User Story 1 - [Title] (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - [Title] (Priority: P1) MVP
 
 **Goal**: [Brief description of what this story delivers]
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (REQUIRED for executable backend behavior)
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T013 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].[ext]
+- [ ] T014 [P] [US1] Unit test for [business rule] in tests/unit/test_[name].[ext]
+- [ ] T015 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].[ext]
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T016 [P] [US1] Create [Entity1] model in src/domain/[entity1].[ext]
+- [ ] T017 [P] [US1] Create [Entity2] model in src/domain/[entity2].[ext]
+- [ ] T018 [US1] Implement [Service] in src/services/[service].[ext] (depends on T016, T017)
+- [ ] T019 [US1] Implement [endpoint/feature] in src/api/[location]/[file].[ext]
+- [ ] T020 [US1] Add API input validation and stable error handling
+- [ ] T021 [US1] Add structured logging for user story 1 operations
+- [ ] T022 [US1] Document or update REST contract in specs/[###-feature]/contracts/
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -106,17 +115,20 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (REQUIRED for executable backend behavior)
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T023 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].[ext]
+- [ ] T024 [P] [US2] Unit test for [business rule] in tests/unit/test_[name].[ext]
+- [ ] T025 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].[ext]
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T026 [P] [US2] Create [Entity] model in src/domain/[entity].[ext]
+- [ ] T027 [US2] Implement [Service] in src/services/[service].[ext]
+- [ ] T028 [US2] Implement [endpoint/feature] in src/api/[location]/[file].[ext]
+- [ ] T029 [US2] Add API input validation and stable error handling
+- [ ] T030 [US2] Add structured logging for user story 2 operations
+- [ ] T031 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -128,16 +140,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (REQUIRED for executable backend behavior)
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T032 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].[ext]
+- [ ] T033 [P] [US3] Unit test for [business rule] in tests/unit/test_[name].[ext]
+- [ ] T034 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].[ext]
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T035 [P] [US3] Create [Entity] model in src/domain/[entity].[ext]
+- [ ] T036 [US3] Implement [Service] in src/services/[service].[ext]
+- [ ] T037 [US3] Implement [endpoint/feature] in src/api/[location]/[file].[ext]
+- [ ] T038 [US3] Add API input validation and stable error handling
+- [ ] T039 [US3] Add structured logging for user story 3 operations
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -152,11 +167,12 @@ Examples of foundational tasks (adjust based on your project):
 **Purpose**: Improvements that affect multiple user stories
 
 - [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX [P] Additional unit tests in tests/unit/
+- [ ] TXXX [P] API contract documentation updates in specs/[###-feature]/contracts/
 - [ ] TXXX Security hardening
+- [ ] TXXX Performance optimization across relevant endpoints
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Run full automated test suite
 
 ---
 
@@ -167,46 +183,32 @@ Examples of foundational tasks (adjust based on your project):
 - **Setup (Phase 1)**: No dependencies - can start immediately
 - **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
 - **User Stories (Phase 3+)**: All depend on Foundational phase completion
-  - User stories can then proceed in parallel (if staffed)
-  - Or sequentially in priority order (P1 → P2 → P3)
 - **Polish (Final Phase)**: Depends on all desired user stories being complete
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable
-- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - May integrate with US1/US2 but should be independently testable
+- **User Story 1 (P1)**: Can start after Foundational (Phase 2)
+- **User Story 2 (P2)**: Can start after Foundational (Phase 2)
+- **User Story 3 (P3)**: Can start after Foundational (Phase 2)
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
+- Tests MUST be written and FAIL before implementation
+- Contract tests before endpoint implementation
+- Domain models before services
 - Services before endpoints
-- Core implementation before integration
+- Validation and error format before story completion
+- Logging before story completion
 - Story complete before moving to next priority
 
 ### Parallel Opportunities
 
 - All Setup tasks marked [P] can run in parallel
-- All Foundational tasks marked [P] can run in parallel (within Phase 2)
-- Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
+- All Foundational tasks marked [P] can run in parallel within Phase 2
+- Once Foundational phase completes, all user stories can start in parallel if staffed
 - All tests for a user story marked [P] can run in parallel
 - Models within a story marked [P] can run in parallel
 - Different user stories can be worked on in parallel by different team members
-
----
-
-## Parallel Example: User Story 1
-
-```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
-
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
-```
 
 ---
 
@@ -215,29 +217,19 @@ Task: "Create [Entity2] model in src/models/[entity2].py"
 ### MVP First (User Story 1 Only)
 
 1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
-3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
-5. Deploy/demo if ready
+2. Complete Phase 2: Foundational
+3. Write failing tests for User Story 1
+4. Complete Phase 3: User Story 1
+5. STOP and VALIDATE: run contract, unit, and integration tests for User Story 1
+6. Deploy/demo if ready
 
 ### Incremental Delivery
 
-1. Complete Setup + Foundational → Foundation ready
-2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
-3. Add User Story 2 → Test independently → Deploy/Demo
-4. Add User Story 3 → Test independently → Deploy/Demo
+1. Complete Setup + Foundational
+2. Add User Story 1, test independently, deploy/demo
+3. Add User Story 2, test independently, deploy/demo
+4. Add User Story 3, test independently, deploy/demo
 5. Each story adds value without breaking previous stories
-
-### Parallel Team Strategy
-
-With multiple developers:
-
-1. Team completes Setup + Foundational together
-2. Once Foundational is done:
-   - Developer A: User Story 1
-   - Developer B: User Story 2
-   - Developer C: User Story 3
-3. Stories complete and integrate independently
 
 ---
 
@@ -249,4 +241,4 @@ With multiple developers:
 - Verify tests fail before implementing
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
-- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+- Avoid vague tasks, same-file conflicts, and cross-story dependencies that break independence

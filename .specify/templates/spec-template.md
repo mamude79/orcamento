@@ -92,16 +92,29 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-006**: API MUST define REST endpoints with method, path, request schema, response schema, status codes, and error format
+- **FR-007**: System MUST validate monetary values, dates, identifiers, and payment method fields at API boundaries
+- **FR-008**: System MUST support period filters with documented date-boundary semantics when listing financial entries
+- **FR-009**: System MUST emit structured logs for validation failures and financial-record mutations without exposing sensitive data
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-010**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-011**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+
+### API Contract Requirements *(mandatory for backend features)*
+
+- **Endpoint(s)**: [HTTP method and path for each endpoint]
+- **Request Schema(s)**: [Fields, types, required/optional status, validation rules]
+- **Response Schema(s)**: [Success payloads and error payloads]
+- **Status Codes**: [Expected status code for success, validation failures, not found, conflicts, and server errors]
+- **Period Filtering**: [If applicable, define date parameters and inclusive/exclusive boundary behavior]
+- **Logging Events**: [Business operations and validation failures that must be logged]
 
 ## Success Criteria *(mandatory)*
 

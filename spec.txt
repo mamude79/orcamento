@@ -1,3 +1,6 @@
 Esse projeto MVP será um backend API Rest seguindo boas práticas de desenvolvimento
 
-A idéia para esse MVP é um aplicativo web para Finanças Pessoais, onde consigo controlar meus gastos de minha família.
+A idéia para esse MVP é um backend para Finanças Pessoais.
+Deverá ter lançamentos com cartão de crédito, compras em PIX, pagamento de boletos.
+Deverá ter filtros por período.
+Sem necessidade de usuário admin.
