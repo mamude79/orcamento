@@ -51,21 +51,21 @@ executable user story.
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T009 Create financial entry migration in `migrations/001_create_financial_entries.sql`
-- [ ] T010 Create SQLC query definitions for create, list-by-period, and get-by-id operations in `queries/financial_entries.sql`
-- [ ] T011 Generate SQLC code into `internal/persistence/sqlc/` using `sqlc generate`
-- [ ] T012 Define payment method constants and financial entry domain types in `internal/domain/financial_entry.go`
-- [ ] T013 Define period filter domain type in `internal/domain/period_filter.go`
-- [ ] T014 Define domain validation errors in `internal/domain/errors.go`
-- [ ] T015 Implement amount parsing and formatting helpers for integer cents in `internal/domain/money.go`
-- [ ] T016 Implement SQLite database connection and migration runner in `internal/persistence/sqlite/database.go`
-- [ ] T017 Implement repository wrapper around SQLC queries in `internal/persistence/sqlite/financial_entry_repository.go`
-- [ ] T018 Define service interfaces and shared service errors in `internal/service/errors.go`
-- [ ] T019 Implement JSON error envelope helpers in `internal/http/errors.go`
-- [ ] T020 Implement request/response JSON helpers in `internal/http/json.go`
-- [ ] T021 Implement Chi router construction and middleware wiring in `internal/http/router.go`
-- [ ] T022 Implement test database helper for isolated SQLite integration tests in `tests/integration/testdb_test.go`
-- [ ] T023 Implement HTTP test server helper in `tests/contract/server_test.go`
+- [X] T009 Create financial entry migration in `migrations/001_create_financial_entries.sql`
+- [X] T010 Create SQLC query definitions for create, list-by-period, and get-by-id operations in `queries/financial_entries.sql`
+- [X] T011 Generate SQLC code into `internal/persistence/sqlc/` using `sqlc generate`
+- [X] T012 Define payment method constants and financial entry domain types in `internal/domain/financial_entry.go`
+- [X] T013 Define period filter domain type in `internal/domain/period_filter.go`
+- [X] T014 Define domain validation errors in `internal/domain/errors.go`
+- [X] T015 Implement amount parsing and formatting helpers for integer cents in `internal/domain/money.go`
+- [X] T016 Implement SQLite database connection and migration runner in `internal/persistence/sqlite/database.go`
+- [X] T017 Implement repository wrapper around SQLC queries in `internal/persistence/sqlite/financial_entry_repository.go`
+- [X] T018 Define service interfaces and shared service errors in `internal/service/errors.go`
+- [X] T019 Implement JSON error envelope helpers in `internal/http/errors.go`
+- [X] T020 Implement request/response JSON helpers in `internal/http/json.go`
+- [X] T021 Implement Chi router construction and middleware wiring in `internal/http/router.go`
+- [X] T022 Implement test database helper for isolated SQLite integration tests in `tests/integration/testdb_test.go`
+- [X] T023 Implement HTTP test server helper in `tests/contract/server_test.go`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel.
 
